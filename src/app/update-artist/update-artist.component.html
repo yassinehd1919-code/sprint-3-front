@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header">Modifier l'artiste</div>
+    <div class="card-body">
+      @if (erreur) {
+        <div class="alert alert-danger">{{ erreur }}</div>
+      }
+      <form (ngSubmit)="updateArtist()" #f="ngForm">
+        <div class="mb-3">
+          <label class="form-label" for="id">ID</label>
+          <input id="id" name="id" class="form-control" disabled [value]="currentArtist.id" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="nom">Nom de l'artiste</label>
+          <input id="nom" name="nomArtiste" class="form-control" required
+                 [(ngModel)]="currentArtist.nomArtiste" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="date">Début de carrière</label>
+          <input id="date" type="date" name="dateDebut" class="form-control" required
+                 [(ngModel)]="currentArtist.dateDebut" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="albums">Nombre d'albums</label>
+          <input id="albums" type="number" min="0" name="nombreAlbums" class="form-control" required
+                 [(ngModel)]="currentArtist.nombreAlbums" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="cat">Catégorie</label>
+          <select id="cat" name="idCat" class="form-select" required [(ngModel)]="updatedCatId">
+            @for (cat of categories; track cat.id) {
+              <option [ngValue]="cat.id">{{ cat.nom }}</option>
+            }
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="f.invalid">Enregistrer</button>
+        <a class="btn btn-secondary ms-2" href="/artists">Annuler</a>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span>Liste des artistes</span>
+      <a class="btn btn-sm btn-primary" routerLink="/add-artist">Ajouter un artiste</a>
+    </div>
+    <div class="card-body">
+      @if (erreur) {
+        <div class="alert alert-danger">{{ erreur }}</div>
+      }
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Début de carrière</th>
+            <th>Albums</th>
+            <th>Catégorie</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (a of artists; track a.id) {
+            <tr>
+              <td>{{ a.id }}</td>
+              <td>{{ a.nomArtiste }}</td>
+              <td>{{ a.dateDebut }}</td>
+              <td>{{ a.nombreAlbums }}</td>
+              <td>{{ a.categorie?.nom }}</td>
+              <td>
+                <a class="btn btn-sm btn-success me-2" [routerLink]="['/updateArtist', a.id]">Modifier</a>
+                <button class="btn btn-sm btn-danger" (click)="supprimerArtist(a)">Supprimer</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center">Aucun artiste. Ajoutez-en un.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
